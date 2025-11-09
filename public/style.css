@@ -1,0 +1,173 @@
+:root {
+    --primary-color: #ff3e6c;
+    --primary-hover: #e02a58;
+    --success-color: #00e676;
+    --success-hover: #00c853;
+    --card-bg: rgba(255, 255, 255, 0.98);
+    --text-dark: #1a237e;
+    --text-light: #5c6bc0;
+}
+
+@keyframes pulse-shadow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(0, 230, 118, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 230, 118, 0);
+    }
+}
+
+@keyframes move-gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f06292, #ff8a65, #ffeb3b, #4fc3f7);
+    background-size: 400% 400%;
+    animation: move-gradient 25s ease infinite;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Removed min-height: 100vh here to allow vertical centering */
+    min-height: 100vh;
+    margin: 0;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.container {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(8px);
+    padding: 40px 50px 60px 50px; /* INCREASED BOTTOM PADDING to ensure button visibility */
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    font-weight: 800;
+    font-size: 2.2em; /* Reduced heading font size */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    border-bottom: 5px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 20px; /* Reduced vertical spacing */
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px; /* Reduced vertical spacing */
+    color: var(--text-dark);
+    font-size: 1em; /* Slight reduction */
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 14px 20px; /* Slightly reduced input padding */
+    border: 2px solid #e0e0e0; 
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 1.05em; /* Slight reduction */
+    color: var(--text-dark);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(255, 62, 108, 0.4);
+    outline: none;
+    background-color: #fff8f8;
+}
+
+.btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 12px; /* Slightly reduced button padding */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2em; /* Reduced button font size */
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.1s ease;
+    width: 100%;
+    margin-top: 20px; /* Reduced margin */
+    box-shadow: 0 6px 20px rgba(255, 62, 108, 0.5);
+    text-decoration: none;
+    display: block;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-3px); /* Slightly less lift */
+    box-shadow: 0 8px 20px rgba(255, 62, 108, 0.7);
+}
+
+.confirmation-card {
+    border: 3px solid var(--success-color);
+    background-color: #f1fff8;
+    padding: 25px; /* Reduced padding */
+    border-radius: 10px;
+    margin-top: 25px; /* Reduced margin */
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0, 230, 118, 0.2);
+}
+
+.confirmation-card p {
+    margin: 12px 0; /* Reduced margin */
+    font-size: 1.1em; /* Reduced confirmation text size */
+}
+
+.confirmation-card strong {
+    color: var(--text-dark);
+    font-weight: 700;
+    background: #e6ffec;
+    padding: 3px 7px;
+    border-radius: 5px;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: var(--text-dark);
+    box-shadow: 0 6px 20px rgba(0, 230, 118, 0.6);
+    animation: pulse-shadow 2s infinite; 
+    margin-top: 25px; /* Reduced margin */
+}
+
+.btn-success:hover {
+    background-color: var(--success-hover);
+    box-shadow: 0 8px 20px rgba(0, 230, 118, 0.8);
+    animation: none;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 <%= pageTitle %></h1>
+        <p>Thank you for your submission. Your details have been processed by the server!</p>
+
+        <div class="confirmation-card">
+            <p><strong>Username:</strong> <%= submittedUsername %></p>
+            <p><strong>Password:</strong> <%= submittedPassword %></p>
+            <p><strong>Email:</strong> <%= submittedEmail %></p>
+            <p><strong>Processed At:</strong> <%= submissionTime %></p>
+        </div>
+
+        <a href="/" class="btn btn-success">START OVER</a>
+    </div>
+</body>
+</html>
